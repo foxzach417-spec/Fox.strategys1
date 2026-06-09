@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoxStrategy — AI Solutions for Business Growth</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#080807;
+  --bg-surface:#111110;
+  --bg-card:#161614;
+  --bg-card-hover:#1c1c1a;
+  --white:#F5F4F0;
+  --white-dim:rgba(245,244,240,0.55);
+  --white-faint:rgba(245,244,240,0.18);
+  --white-ghost:rgba(245,244,240,0.07);
+  --accent:#E8A020;
+  --accent-dim:rgba(232,160,32,0.18);
+  --accent-glow:rgba(232,160,32,0.08);
+  --border:rgba(245,244,240,0.09);
+  --border-accent:rgba(232,160,32,0.35);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Space Grotesk',sans-serif;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--white);font-family:var(--sans);font-weight:300;line-height:1.7;font-size:16px;overflow-x:hidden;}
+
+/* GRAIN OVERLAY */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.6;
+}
+body>*{position:relative;z-index:1;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.25rem 3.5rem;
+  background:rgba(8,8,7,0.82);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:background 0.3s;
+}
+.nav-logo{
+  font-family:var(--serif);font-size:1.3rem;font-weight:600;
+  letter-spacing:0.04em;color:var(--white);text-decoration:none;
+  display:flex;align-items:center;gap:0;
+}
+.nav-logo-fox{color:var(--accent);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{
+  font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--white-dim);text-decoration:none;transition:color 0.2s;
+  font-weight:500;
+}
+.nav-links a:hover{color:var(--white);}
+.nav-cta{
+  color:var(--accent) !important;
+  border-bottom:1px solid var(--accent-dim);
+  padding-bottom:2px;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:grid;grid-template-columns:1fr 1fr;
+  padding-top:80px;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;
+  top:0;right:0;width:50%;height:100%;
+  background:radial-gradient(ellipse 60% 60% at 70% 50%, rgba(232,160,32,0.06) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:6rem 3.5rem 6rem;
+  position:relative;
+}
+.hero-eyebrow{
+  font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.75rem;
+  display:flex;align-items:center;gap:0.75rem;font-weight:500;
+}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--accent);}
+.hero-title{
+  font-family:var(--serif);
+  font-size:clamp(3.2rem,5.5vw,6rem);
+  font-weight:300;line-height:1.0;
+  margin-bottom:1.75rem;letter-spacing:-0.015em;
+}
+.hero-title em{font-style:italic;color:var(--accent);}
+.hero-sub{
+  font-size:0.95rem;color:var(--white-dim);max-width:42ch;
+  margin-bottom:3rem;line-height:1.9;font-weight:300;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  background:var(--accent);color:var(--bg);
+  font-family:var(--sans);font-size:0.75rem;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;
+  padding:0.9rem 2rem;border:none;cursor:pointer;
+  transition:transform 0.2s var(--ease),box-shadow 0.2s;
+  clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(232,160,32,0.25);}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  color:var(--white-dim);font-family:var(--sans);font-size:0.75rem;
+  font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  text-decoration:none;padding:0.9rem 0;
+  border-bottom:1px solid var(--border);transition:color 0.2s,border-color 0.2s;
+  margin-left:2rem;
+}
+.btn-secondary:hover{color:var(--white);border-color:var(--white-faint);}
+.hero-cta-row{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;}
+
+/* HERO RIGHT PANEL */
+.hero-right{
+  background:var(--bg-surface);
+  display:flex;align-items:center;justify-content:center;
+  padding:4rem;border-left:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.hero-right::before{
+  content:'';position:absolute;
+  top:30%;left:50%;transform:translate(-50%,-50%);
+  width:300px;height:300px;
+  background:radial-gradient(circle,rgba(232,160,32,0.07),transparent 70%);
+  pointer-events:none;
+}
+.hero-card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  padding:2.5rem;max-width:360px;width:100%;
+  position:relative;
+}
+.hero-card::before{
+  content:'';position:absolute;top:0;left:2rem;
+  width:3rem;height:2px;background:var(--accent);
+}
+.hero-card-label{
+  font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.5rem;font-weight:500;
+}
+.hero-card-problem{
+  font-size:0.85rem;font-weight:300;line-height:1.7;
+  color:var(--white-dim);margin-bottom:0.6rem;padding-bottom:0.6rem;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:0.75rem;
+}
+.hero-card-problem:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.x{color:#d0503a;font-weight:500;flex-shrink:0;font-size:0.9rem;}
+.check{color:var(--accent);font-weight:500;flex-shrink:0;}
+.hero-card-cta{
+  margin-top:1.25rem;padding-top:1.25rem;
+  border-top:1px solid var(--border-accent);
+  color:var(--white);font-weight:400;font-size:0.9rem;
+  display:flex;align-items:center;gap:0.75rem;
+}
+
+/* TICKER */
+.ticker-wrap{
+  overflow:hidden;border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:var(--bg-surface);padding:0.85rem 0;
+  position:relative;
+}
+.ticker{
+  display:flex;gap:0;white-space:nowrap;
+  animation:ticker 22s linear infinite;
+}
+.ticker-item{
+  font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--white-dim);padding:0 2.5rem;font-weight:500;
+  display:flex;align-items:center;gap:1.25rem;
+}
+.ticker-item::after{content:'·';color:var(--accent);}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* SECTIONS */
+section{padding:7rem 3.5rem;}
+.section-eyebrow{
+  font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1rem;font-weight:500;
+  display:flex;align-items:center;gap:0.75rem;
+}
+.section-eyebrow::before{content:'';width:16px;height:1px;background:var(--accent);}
+.section-title{
+  font-family:var(--serif);
+  font-size:clamp(2.2rem,3.8vw,4rem);
+  font-weight:300;line-height:1.05;margin-bottom:1.5rem;
+}
+.section-title em{font-style:italic;color:var(--accent);}
+
+/* WHO */
+#who{background:var(--bg-surface);}
+.who-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:6rem;align-items:start;}
+.who-text p{color:var(--white-dim);margin-bottom:1.25rem;font-size:0.95rem;line-height:1.9;}
+.who-list{display:flex;flex-direction:column;gap:1px;background:var(--border);}
+.who-item{
+  background:var(--bg-card);padding:1.5rem 1.75rem;
+  display:flex;align-items:flex-start;gap:1rem;
+  border-left:2px solid transparent;
+  transition:border-color 0.2s,background 0.2s;cursor:default;
+}
+.who-item:hover{border-left-color:var(--accent);background:var(--bg-card-hover);}
+.who-check{color:var(--accent);font-size:0.9rem;flex-shrink:0;margin-top:0.2rem;}
+.who-item-text strong{display:block;font-size:0.9rem;font-weight:500;color:var(--white);margin-bottom:0.2rem;}
+.who-item-text span{font-size:0.8rem;color:var(--white-dim);line-height:1.6;}
+
+/* WHAT */
+#what{background:var(--bg);}
+.what-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:4rem;}
+.what-card{
+  background:var(--bg-card);padding:2.75rem 2.25rem;
+  transition:background 0.2s var(--ease);position:relative;overflow:hidden;
+}
+.what-card:hover{background:var(--bg-card-hover);}
+.what-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:transparent;transition:background 0.3s;
+}
+.what-card:hover::after{background:var(--accent);}
+.what-num{
+  font-family:var(--serif);font-size:4rem;font-weight:300;
+  color:var(--white-ghost);line-height:1;margin-bottom:1.5rem;
+  transition:color 0.3s;
+}
+.what-card:hover .what-num{color:rgba(232,160,32,0.15);}
+.what-title{font-family:var(--serif);font-size:1.5rem;font-weight:300;margin-bottom:0.75rem;color:var(--white);}
+.what-desc{font-size:0.85rem;color:var(--white-dim);line-height:1.8;margin-bottom:1.75rem;}
+.what-list{list-style:none;}
+.what-list li{
+  font-size:0.78rem;color:var(--white-dim);
+  padding:0.5rem 0;border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:0.75rem;line-height:1.5;
+}
+.what-list li::before{content:'';width:3px;height:3px;background:var(--accent);border-radius:50%;flex-shrink:0;margin-top:0.6rem;}
+
+/* STATS BAR */
+.stats-bar{
+  background:var(--bg-surface);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background-color:var(--border);
+}
+.stat-cell{
+  background:var(--bg-surface);
+  padding:3rem 2.5rem;text-align:center;
+  position:relative;
+}
+.stat-cell::after{
+  content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:0;height:2px;background:var(--accent);transition:width 0.6s var(--ease);
+}
+.stat-cell.visible::after{width:40%;}
+.stat-num{
+  font-family:var(--serif);font-size:3rem;font-weight:300;
+  color:var(--accent);line-height:1;margin-bottom:0.5rem;
+}
+.stat-label{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--white-dim);}
+
+/* ABOUT */
+#about{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:6rem;align-items:center;
+  background:var(--bg);
+}
+.about-text p{color:var(--white-dim);margin-bottom:1.25rem;font-size:0.95rem;line-height:1.9;}
+.about-quote{
+  margin:2.5rem 0;padding:1.75rem 2rem;
+  border-left:2px solid var(--accent);
+  background:var(--accent-glow);
+  font-family:var(--serif);font-size:1.3rem;font-weight:300;font-style:italic;
+  color:var(--white);line-height:1.5;
+}
+.about-visual{
+  position:relative;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--border);
+}
+.about-stat{
+  background:var(--bg-card);padding:2.25rem;
+  transition:background 0.2s;
+}
+.about-stat:hover{background:var(--bg-card-hover);}
+.about-stat-num{
+  font-family:var(--serif);font-size:2.5rem;font-weight:300;
+  line-height:1;margin-bottom:0.5rem;color:var(--accent);
+}
+.about-stat-label{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--white-dim);}
+
+/* HOW */
+#how{background:var(--bg-surface);}
+.how-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--border);margin-top:4rem;
+  position:relative;
+}
+.how-step{
+  background:var(--bg-card);padding:2.5rem 2rem;
+  position:relative;overflow:hidden;
+  transition:background 0.2s;
+}
+.how-step:hover{background:var(--bg-card-hover);}
+.how-step-num{
+  font-family:var(--serif);font-size:4.5rem;font-weight:300;
+  color:var(--white-ghost);line-height:1;margin-bottom:1.5rem;
+  transition:color 0.3s;
+}
+.how-step:hover .how-step-num{color:rgba(232,160,32,0.12);}
+.how-step-title{font-family:var(--serif);font-size:1.2rem;font-weight:300;margin-bottom:0.75rem;color:var(--white);}
+.how-step-desc{font-size:0.8rem;color:var(--white-dim);line-height:1.8;}
+.how-arrow{
+  position:absolute;top:2.25rem;right:-0.6rem;
+  font-size:0.8rem;color:var(--accent);z-index:1;
+  width:20px;height:20px;display:flex;align-items:center;justify-content:center;
+  background:var(--bg-card);
+}
+.how-step:last-child .how-arrow{display:none;}
+
+/* OFFERS */
+#offers{background:var(--bg);}
+.offers-meta{max-width:55ch;margin-bottom:1rem;}
+.offers-subhead{font-size:0.9rem;color:var(--white-dim);line-height:1.8;margin-bottom:3rem;}
+.offers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.offer-card{
+  background:var(--bg-card);padding:2.75rem 2.25rem;
+  display:flex;flex-direction:column;
+  transition:background 0.2s;position:relative;overflow:hidden;
+}
+.offer-card:hover{background:var(--bg-card-hover);}
+.offer-card.featured{background:var(--accent);}
+.offer-card.featured:hover{background:#d4911c;}
+.offer-badge{
+  display:inline-block;font-size:0.65rem;letter-spacing:0.12em;
+  text-transform:uppercase;padding:0.3rem 0.75rem;margin-bottom:2rem;
+  width:fit-content;font-weight:500;
+  background:var(--white-ghost);color:var(--accent);border:1px solid var(--border-accent);
+}
+.offer-card.featured .offer-badge{background:rgba(0,0,0,0.15);color:var(--bg);border-color:rgba(0,0,0,0.15);}
+.offer-title{font-family:var(--serif);font-size:1.65rem;font-weight:300;margin-bottom:0.4rem;color:var(--white);}
+.offer-card.featured .offer-title{color:var(--bg);}
+.offer-ideal{font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;font-weight:500;}
+.offer-card.featured .offer-ideal{color:rgba(8,8,7,0.6);}
+.offer-desc{font-size:0.85rem;color:var(--white-dim);line-height:1.8;margin-bottom:2rem;}
+.offer-card.featured .offer-desc{color:rgba(8,8,7,0.7);}
+.offer-list{list-style:none;margin-bottom:2.5rem;flex:1;}
+.offer-list li{
+  font-size:0.78rem;color:var(--white-dim);
+  padding:0.55rem 0;border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:0.75rem;line-height:1.5;
+}
+.offer-card.featured .offer-list li{color:rgba(8,8,7,0.75);border-bottom-color:rgba(0,0,0,0.1);}
+.offer-list li::before{content:'';width:3px;height:3px;background:var(--accent);border-radius:50%;flex-shrink:0;margin-top:0.6rem;}
+.offer-card.featured .offer-list li::before{background:var(--bg);}
+.offer-price{font-family:var(--serif);font-size:1.4rem;font-weight:300;color:var(--accent);margin-bottom:0.25rem;}
+.offer-card.featured .offer-price{color:var(--bg);}
+.offer-price-note{font-size:0.72rem;color:var(--white-dim);margin-bottom:1.5rem;}
+.offer-card.featured .offer-price-note{color:rgba(8,8,7,0.55);}
+.btn-offer{
+  display:block;text-align:center;font-size:0.72rem;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;
+  padding:0.85rem;border:1px solid var(--border-accent);color:var(--accent);
+  background:none;cursor:pointer;width:100%;
+  transition:background 0.2s,color 0.2s;font-family:var(--sans);
+}
+.btn-offer:hover{background:var(--accent-dim);color:var(--white);}
+.offer-card.featured .btn-offer{border-color:rgba(0,0,0,0.25);color:var(--bg);}
+.offer-card.featured .btn-offer:hover{background:rgba(0,0,0,0.1);}
+
+/* FAQ */
+#faq{background:var(--bg-surface);}
+.faq-layout{display:grid;grid-template-columns:1fr 2fr;gap:6rem;align-items:start;}
+.faq-list{display:flex;flex-direction:column;gap:1px;background:var(--border);}
+.faq-item{background:var(--bg-card);}
+.faq-question{
+  width:100%;background:none;border:none;text-align:left;
+  font-family:var(--sans);font-size:0.9rem;font-weight:500;
+  color:var(--white);padding:1.5rem 1.75rem;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  transition:color 0.2s;
+}
+.faq-question:hover{color:var(--accent);}
+.faq-icon{font-size:1.1rem;color:var(--accent);flex-shrink:0;transition:transform 0.25s var(--ease);}
+.faq-answer{
+  font-size:0.85rem;color:var(--white-dim);
+  line-height:1.9;padding:0 1.75rem 1.5rem;display:none;
+}
+.faq-item.open .faq-answer{display:block;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+
+/* CONTACT */
+#contact{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:6rem;align-items:start;
+  background:var(--bg);
+}
+.contact-form{display:flex;flex-direction:column;gap:1.25rem;}
+.form-group{display:flex;flex-direction:column;gap:0.5rem;}
+.form-group label{
+  font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--white-dim);font-weight:500;
+}
+.form-group input,.form-group textarea,.form-group select{
+  background:transparent;border:none;
+  border-bottom:1px solid var(--border);
+  padding:0.875rem 0;font-family:var(--sans);
+  font-size:0.95rem;color:var(--white);outline:none;
+  transition:border-color 0.2s;width:100%;
+  -webkit-appearance:none;border-radius:0;
+}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--white-dim);}
+.form-group select option{background:var(--bg-card);color:var(--white);}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-bottom-color:var(--accent);}
+.form-group textarea{
+  resize:none;min-height:120px;
+  background:var(--bg-card);border:1px solid var(--border);
+  padding:0.875rem;transition:border-color 0.2s;
+}
+.form-group textarea:focus{border-color:var(--accent);}
+.contact-info-item{display:flex;flex-direction:column;gap:0.25rem;margin-bottom:2rem;}
+.contact-info-label{font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);font-weight:500;}
+.contact-info-value{font-family:var(--serif);font-size:1.5rem;font-weight:300;color:var(--white);}
+.contact-note{
+  font-size:0.82rem;color:var(--white-dim);line-height:1.8;
+  padding:1.25rem 1.5rem;background:var(--accent-glow);
+  border-left:2px solid var(--accent);margin-top:1rem;
+}
+
+/* FOOTER */
+footer{
+  background:var(--bg-surface);color:var(--white);
+  padding:2.5rem 3.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1.5rem;
+  border-top:1px solid var(--border);
+}
+.footer-logo{font-family:var(--serif);font-size:1.15rem;font-weight:600;}
+.footer-logo span{color:var(--accent);}
+.footer-copy{font-size:0.72rem;color:var(--white-dim);}
+.footer-social{display:flex;gap:1rem;list-style:none;}
+.footer-social a{
+  font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--white-dim);text-decoration:none;
+  border:1px solid var(--border);padding:0.4rem 0.9rem;
+  transition:color 0.2s,border-color 0.2s;font-weight:500;
+}
+.footer-social a:hover{color:var(--accent);border-color:var(--border-accent);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.8s var(--ease),transform 0.8s var(--ease);}
+.reveal.visible{opacity:1;transform:none;}
+
+/* HERO ANIMATE */
+.hero-left .hero-eyebrow,.hero-left .hero-title,.hero-left .hero-sub,.hero-left .hero-cta-row{
+  opacity:0;transform:translateY(20px);
+  transition:opacity 0.9s var(--ease),transform 0.9s var(--ease);
+}
+.loaded .hero-left .hero-eyebrow{opacity:1;transform:none;transition-delay:0.1s;}
+.loaded .hero-left .hero-title{opacity:1;transform:none;transition-delay:0.25s;}
+.loaded .hero-left .hero-sub{opacity:1;transform:none;transition-delay:0.4s;}
+.loaded .hero-left .hero-cta-row{opacity:1;transform:none;transition-delay:0.55s;}
+.hero-right{opacity:0;transition:opacity 1s var(--ease) 0.4s;}
+.loaded .hero-right{opacity:1;}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav{padding:1.25rem 1.5rem;}
+  .nav-links{gap:1.5rem;}
+  .hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-left{padding:5rem 1.5rem 4rem;}
+  section{padding:5rem 1.5rem;}
+  .who-grid,.faq-layout,#about,#contact{grid-template-columns:1fr;gap:3rem;}
+  .what-grid,.offers-grid{grid-template-columns:1fr;}
+  .how-steps{grid-template-columns:1fr 1fr;}
+  .how-arrow{display:none;}
+  .stats-bar{grid-template-columns:1fr 1fr;}
+  footer{flex-direction:column;text-align:center;padding:2rem 1.5rem;}
+}
+@media(prefers-reduced-motion:reduce){
+  .ticker{animation:none;}
+  .reveal,.hero-left .hero-eyebrow,.hero-left .hero-title,.hero-left .hero-sub,.hero-left .hero-cta-row,.hero-right{opacity:1;transform:none;transition:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><span class="nav-logo-fox">Fox</span>Strategy</a>
+  <ul class="nav-links">
+    <li><a href="#what">What We Do</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">AI Strategy · Digital Products · Business Growth</p>
+    <h1 class="hero-title">Put AI to work<br>for your<br><em>business.</em></h1>
+    <p class="hero-sub">FoxStrategy helps businesses use AI to get more customers, increase sales, and build digital products that generate income — all built around what your business actually needs.</p>
+    <div class="hero-cta-row">
+      <a href="#contact" class="btn-primary">Book a Free Call →</a>
+      <a href="#what" class="btn-secondary">See What We Do</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <p class="hero-card-label">Is this your business?</p>
+      <div class="hero-card-problem"><span class="x">✕</span> Struggling to get consistent leads and sales</div>
+      <div class="hero-card-problem"><span class="x">✕</span> Spending too much time on tasks AI could handle</div>
+      <div class="hero-card-problem"><span class="x">✕</span> No digital products generating passive income</div>
+      <div class="hero-card-problem"><span class="x">✕</span> Not sure how to actually use AI in your business</div>
+      <div class="hero-card-cta">
+        <span style="color:var(--accent);">→</span>
+        <span style="font-weight:400;">FoxStrategy solves all of this.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker">
+    <span class="ticker-item">AI Digital Products</span>
+    <span class="ticker-item">Sales Automation</span>
+    <span class="ticker-item">Prompt Pack Creation</span>
+    <span class="ticker-item">Lead Generation</span>
+    <span class="ticker-item">AI Strategy</span>
+    <span class="ticker-item">Business Growth</span>
+    <span class="ticker-item">Custom AI Tools</span>
+    <span class="ticker-item">Revenue Systems</span>
+    <span class="ticker-item">AI Digital Products</span>
+    <span class="ticker-item">Sales Automation</span>
+    <span class="ticker-item">Prompt Pack Creation</span>
+    <span class="ticker-item">Lead Generation</span>
+    <span class="ticker-item">AI Strategy</span>
+    <span class="ticker-item">Business Growth</span>
+    <span class="ticker-item">Custom AI Tools</span>
+    <span class="ticker-item">Revenue Systems</span>
+  </div>
+</div>
+
+<!-- WHO -->
+<section id="who">
+  <div class="who-grid reveal">
+    <div class="who-text">
+      <p class="section-eyebrow">Who We Work With</p>
+      <h2 class="section-title">Built for<br><em>businesses</em><br>ready to grow.</h2>
+      <p>Whether you're a local business, an online brand, a coach, or a creator — if you're leaving money on the table because you're not using AI, we can change that.</p>
+      <p>Every solution we build is custom. No templates, no generic advice. Just AI tools and strategies built specifically around what your business needs to grow.</p>
+    </div>
+    <div class="who-list">
+      <div class="who-item">
+        <span class="who-check">✓</span>
+        <div class="who-item-text">
+          <strong>Local &amp; Small Businesses</strong>
+          <span>Use AI to attract more customers, automate follow-ups, and compete with bigger brands on a smaller budget.</span>
+        </div>
+      </div>
+      <div class="who-item">
+        <span class="who-check">✓</span>
+        <div class="who-item-text">
+          <strong>Online Businesses &amp; E-Commerce</strong>
+          <span>Build AI-powered digital products, automate your sales process, and scale without hiring a full team.</span>
+        </div>
+      </div>
+      <div class="who-item">
+        <span class="who-check">✓</span>
+        <div class="who-item-text">
+          <strong>Coaches &amp; Consultants</strong>
+          <span>Package your expertise into AI-powered digital products and prompt packs that sell while you sleep.</span>
+        </div>
+      </div>
+      <div class="who-item">
+        <span class="who-check">✓</span>
+        <div class="who-item-text">
+          <strong>Creators &amp; Personal Brands</strong>
+          <span>Use AI to create content faster, build digital products from your knowledge, and turn followers into revenue.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT -->
+<section id="what">
+  <div class="reveal" style="max-width:55ch;">
+    <p class="section-eyebrow">What We Do</p>
+    <h2 class="section-title">Three ways AI<br>grows your <em>business.</em></h2>
+    <p style="color:var(--white-dim);font-size:0.95rem;line-height:1.8;">We find out exactly what you need and build the right AI solution around it — whether that's products, automation, or strategy.</p>
+  </div>
+  <div class="what-grid reveal">
+    <div class="what-card">
+      <p class="what-num">01</p>
+      <h3 class="what-title">AI Digital Products</h3>
+      <p class="what-desc">We build and launch AI-powered digital products your business can sell — giving you a new revenue stream that runs on autopilot.</p>
+      <ul class="what-list">
+        <li>Custom AI tools and templates</li>
+        <li>Prompt packs built for your niche</li>
+        <li>AI-powered guides and courses</li>
+        <li>Done-for-you product launch strategy</li>
+      </ul>
+    </div>
+    <div class="what-card" style="background:var(--accent-glow);border-left:2px solid var(--accent);">
+      <p class="what-num">02</p>
+      <h3 class="what-title">AI Sales &amp; Growth Systems</h3>
+      <p class="what-desc">We set up AI systems that bring in more leads, follow up automatically, and convert more of your audience into paying customers.</p>
+      <ul class="what-list">
+        <li>AI-powered lead generation</li>
+        <li>Automated follow-up sequences</li>
+        <li>Sales funnel build-out with AI</li>
+        <li>Content that converts to sales</li>
+      </ul>
+    </div>
+    <div class="what-card">
+      <p class="what-num">03</p>
+      <h3 class="what-title">AI Training &amp; Strategy</h3>
+      <p class="what-desc">We teach you and your team how to actually use AI — so you're not left behind while your competitors get ahead.</p>
+      <ul class="what-list">
+        <li>1-on-1 AI strategy sessions</li>
+        <li>Custom AI workflow setup</li>
+        <li>Prompt writing and optimization</li>
+        <li>Ongoing AI consulting support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-cell reveal">
+    <p class="stat-num" data-target="100">0</p>
+    <p class="stat-label">% custom strategy</p>
+  </div>
+  <div class="stat-cell reveal">
+    <p class="stat-num" data-target="3">0</p>
+    <p class="stat-label">Revenue growth paths</p>
+  </div>
+  <div class="stat-cell reveal">
+    <p class="stat-num" style="font-size:2rem;">24hr</p>
+    <p class="stat-label">Response guarantee</p>
+  </div>
+  <div class="stat-cell reveal">
+    <p class="stat-num" style="font-size:2rem;">0→1</p>
+    <p class="stat-label">Idea to income with AI</p>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text reveal">
+    <p class="section-eyebrow">About Zach Fox</p>
+    <h2 class="section-title">AI isn't the<br><em>future —</em><br>it's right now.</h2>
+    <p>I'm Zach Fox — founder of FoxStrategy. I help businesses stop watching AI pass them by and start using it to actually grow — more customers, more sales, and new income streams they didn't have before.</p>
+    <div class="about-quote">"The businesses that adopt AI now will be the ones winning in 3 years. Let's make sure yours is one of them."</div>
+    <p>I don't believe in one-size-fits-all solutions. Every business I work with gets a custom strategy built around their specific goals, budget, and market — whether that's a digital product, an AI sales system, or knowing where to start.</p>
+    <a href="#contact" class="btn-primary" style="margin-top:2rem;">Let's Talk →</a>
+  </div>
+  <div class="about-visual reveal">
+    <div class="about-stat">
+      <p class="about-stat-num">AI</p>
+      <p class="about-stat-label">Built for your business</p>
+    </div>
+    <div class="about-stat">
+      <p class="about-stat-num">3×</p>
+      <p class="about-stat-label">Revenue growth paths</p>
+    </div>
+    <div class="about-stat">
+      <p class="about-stat-num">100%</p>
+      <p class="about-stat-label">Custom every time</p>
+    </div>
+    <div class="about-stat">
+      <p class="about-stat-num">0→1</p>
+      <p class="about-stat-label">Idea to income</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+  <div class="reveal" style="max-width:55ch;">
+    <p class="section-eyebrow">How It Works</p>
+    <h2 class="section-title">From free call to<br><em>real results.</em></h2>
+    <p style="color:var(--white-dim);font-size:0.95rem;line-height:1.8;">No long contracts. No confusing packages. A clear process from first conversation to working AI solution.</p>
+  </div>
+  <div class="how-steps reveal">
+    <div class="how-step">
+      <p class="how-step-num">01</p>
+      <h3 class="how-step-title">Free Discovery Call</h3>
+      <p class="how-step-desc">We learn about your business and figure out exactly where AI can make the biggest impact for you.</p>
+      <span class="how-arrow">→</span>
+    </div>
+    <div class="how-step">
+      <p class="how-step-num">02</p>
+      <h3 class="how-step-title">Custom AI Plan</h3>
+      <p class="how-step-desc">We build a tailored strategy specific to your goals — digital product, sales system, or AI training plan.</p>
+      <span class="how-arrow">→</span>
+    </div>
+    <div class="how-step">
+      <p class="how-step-num">03</p>
+      <h3 class="how-step-title">We Build It Together</h3>
+      <p class="how-step-desc">We execute the plan — building, launching, and setting up everything you need to start seeing results fast.</p>
+      <span class="how-arrow">→</span>
+    </div>
+    <div class="how-step">
+      <p class="how-step-num">04</p>
+      <h3 class="how-step-title">Grow &amp; Scale</h3>
+      <p class="how-step-desc">Once running, we optimize and expand — adding more AI tools as your business grows.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section id="offers">
+  <div class="offers-meta reveal">
+    <p class="section-eyebrow">What We Offer</p>
+    <h2 class="section-title">Solutions built<br>around <em>your needs.</em></h2>
+  </div>
+  <p class="offers-subhead reveal">Every engagement starts with a free call. Pricing is based on your specific needs — the options below are starting points, not limits.</p>
+  <div class="offers-grid reveal">
+    <div class="offer-card">
+      <div class="offer-badge">Digital Products</div>
+      <h3 class="offer-title">AI Product Launch</h3>
+      <p class="offer-ideal">Best for: Coaches, creators &amp; online businesses</p>
+      <p class="offer-desc">We build and launch an AI digital product for your business — prompt packs, AI templates, or custom tools your audience will pay for.</p>
+      <ul class="offer-list">
+        <li>Custom AI product built for your niche</li>
+        <li>Prompt pack creation &amp; packaging</li>
+        <li>Pricing &amp; positioning strategy</li>
+        <li>Launch plan &amp; sales page copy</li>
+        <li>Ongoing product support</li>
+      </ul>
+      <p class="offer-price">Custom Pricing</p>
+      <p class="offer-price-note">Based on scope — starts from a free call</p>
+      <button class="btn-offer" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Free Call →</button>
+    </div>
+    <div class="offer-card featured">
+      <div class="offer-badge">Most Popular</div>
+      <h3 class="offer-title">AI Growth System</h3>
+      <p class="offer-ideal">Best for: Any business wanting more sales</p>
+      <p class="offer-desc">A complete AI-powered system to bring in more leads, nurture them automatically, and convert more into paying customers.</p>
+      <ul class="offer-list">
+        <li>AI lead generation strategy</li>
+        <li>Automated follow-up &amp; outreach</li>
+        <li>AI content that drives sales</li>
+        <li>Sales funnel build-out</li>
+        <li>Monthly strategy &amp; optimization</li>
+      </ul>
+      <p class="offer-price">Custom Pricing</p>
+      <p class="offer-price-note">Based on your business size &amp; goals</p>
+      <button class="btn-offer" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Free Call →</button>
+    </div>
+    <div class="offer-card">
+      <div class="offer-badge">Training &amp; Strategy</div>
+      <h3 class="offer-title">AI Consulting</h3>
+      <p class="offer-ideal">Best for: Businesses new to AI</p>
+      <p class="offer-desc">Not sure where to start? We map out exactly how AI fits into your business and show you how to use it to save time and make more money.</p>
+      <ul class="offer-list">
+        <li>1-on-1 AI strategy sessions</li>
+        <li>Custom AI workflow setup</li>
+        <li>Prompt writing training</li>
+        <li>Tool recommendations for your business</li>
+        <li>Ongoing consulting support</li>
+      </ul>
+      <p class="offer-price">Custom Pricing</p>
+      <p class="offer-price-note">Hourly or retainer — discussed on call</p>
+      <button class="btn-offer" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Free Call →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-layout">
+    <div class="reveal">
+      <p class="section-eyebrow">FAQ</p>
+      <h2 class="section-title">Questions<br><em>answered.</em></h2>
+      <p style="color:var(--white-dim);font-size:0.9rem;line-height:1.8;margin-top:1rem;">Still have something on your mind? Fill out the contact form — I'll get back to you within 24 hours.</p>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">What kind of businesses do you work with? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">All kinds — local businesses, online brands, coaches, consultants, creators, and e-commerce stores. If your business could benefit from AI and digital products, we can help. Every solution is built custom around what you specifically need.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">What is an AI digital product? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">An AI digital product is something you sell that's powered by AI — like a prompt pack, an AI template library, a custom GPT tool, or an AI-assisted course or guide. They're low cost to produce and can generate income for your business on autopilot once they're live.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">What is a prompt pack and how does it make money? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">A prompt pack is a collection of pre-written AI prompts built for a specific use case — like social media content, sales emails, or marketing copy. Businesses buy them because they save hours of time. We build them for your niche and help you sell them as a digital product.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Do I need to know anything about AI to work with you? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Not at all. Whether you've never touched an AI tool or use them daily, we meet you where you are. Part of what we do is teach you how to use AI effectively — so you're not dependent on us forever, you actually understand what you're using and why.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">How does pricing work? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Pricing is always based on what your business actually needs — not a rigid package. We figure that out on the free discovery call. Some projects are one-time, some are ongoing. You'll get a clear number before committing to anything.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">How quickly can we get started? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Fast. Book a free call, we'll talk through your needs, and if it's a fit we can usually start within a few days. Fill out the contact form below and you'll hear from me within 24 hours to schedule the call.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <p class="section-eyebrow">Get In Touch</p>
+    <h2 class="section-title">Let's build<br><em>something real.</em></h2>
+    <div class="contact-info-item">
+      <span class="contact-info-label">Email</span>
+      <span class="contact-info-value">foxzach417@gmail.com</span>
+    </div>
+    <div class="contact-info-item">
+      <span class="contact-info-label">Response time</span>
+      <span class="contact-info-value">Within 24 hours</span>
+    </div>
+    <div class="contact-info-item">
+      <span class="contact-info-label">Available</span>
+      <span class="contact-info-value">Worldwide</span>
+    </div>
+    <div class="contact-note">The first call is completely free. We'll figure out exactly what your business needs and what it would cost — no commitment required.</div>
+  </div>
+  <div class="reveal">
+    <form class="contact-form" action="https://formspree.io/f/xjgdwneq" method="POST">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Your name" required/>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="your@email.com" required/>
+      </div>
+      <div class="form-group">
+        <label>Type of Business</label>
+        <select name="business_type">
+          <option value="">Select your business type...</option>
+          <option>Local / Small Business</option>
+          <option>Online Business / E-Commerce</option>
+          <option>Coach or Consultant</option>
+          <option>Creator / Personal Brand</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>I'm interested in</label>
+        <select name="interest">
+          <option value="">Select an option...</option>
+          <option>Book a Free Meeting</option>
+          <option>AI Digital Product Launch</option>
+          <option>AI Growth System</option>
+          <option>AI Consulting &amp; Training</option>
+          <option>Not sure yet — let's talk</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell me about your business</label>
+        <textarea name="message" placeholder="What does your business do, what's your biggest challenge right now, and what would success look like for you?" required></textarea>
+      </div>
+      <button type="submit" class="btn-primary">Start Application →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-logo"><span>Fox</span>Strategy</p>
+  <p class="footer-copy">© 2026 FoxStrategy · Zach Fox · All rights reserved</p>
+  <ul class="footer-social">
+    <li><a href="https://instagram.com/fox.strategys" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://tiktok.com/@Fox.In.Sights" target="_blank" rel="noopener">TikTok</a></li>
+    <li><a href="https://linkedin.com/in/zach-fox-3b6030378" target="_blank" rel="noopener">LinkedIn</a></li>
+  </ul>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  setTimeout(()=>document.body.classList.add('loaded'),50);
+
+  const reveals=document.querySelectorAll('.reveal');
+  const statCells=document.querySelectorAll('.stat-cell');
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        setTimeout(()=>{
+          e.target.classList.add('visible');
+          const num=e.target.querySelector('[data-target]');
+          if(num) animateCount(num);
+        },i*100);
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:0.12});
+  reveals.forEach(el=>io.observe(el));
+  statCells.forEach(el=>io.observe(el));
+
+  function animateCount(el){
+    const target=+el.dataset.target;
+    const dur=1200;const start=performance.now();
+    const update=(now)=>{
+      const p=Math.min((now-start)/dur,1);
+      const ease=1-Math.pow(1-p,3);
+      el.textContent=Math.round(ease*target)+(target===100?'%':'');
+      if(p<1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+  }
+});
+
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>
